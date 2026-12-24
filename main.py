@@ -3,6 +3,16 @@
 # LICENSE file in the root directory of this source tree.
 
 
+# Run the reconstructed model before importing optional legacy dependencies.
+if __name__ == "__main__":
+    import runpy
+    import sys
+
+    if sys.argv[1:2] == ["mogl"]:
+        del sys.argv[1]
+        runpy.run_module("mogl", run_name="__main__")
+        sys.exit(0)
+
 from utils import (initialize_experiment, 
                    load_data,
                    append_results,
